@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialHub</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        SocialHub
+    </div>
+
+    <div class="search-box">
+        <input
+        type="text"
+        placeholder="Search users...">
+    </div>
+
+    <div class="user-section">
+        👤 <span id="currentUser"></span>
+    </div>
+
+</nav>
+
+<!-- Main Layout -->
+
+<div class="container">
+
+    <!-- Left Sidebar -->
+
+    <aside class="sidebar">
+
+        <ul>
+            <li>🏠 Home</li>
+            <li>👤 Profile</li>
+            <li>🔥 Trending</li>
+            <li>❤️ Favorites</li>
+            <li onclick="logout()">🚪 Logout</li>
+        </ul>
+
+    </aside>
+
+    <!-- Feed -->
+
+    <main class="feed">
+
+        <!-- Create Post -->
+
+        <div class="create-post">
+
+            <textarea
+            id="content"
+            placeholder="What's on your mind today?"></textarea>
+
+            <div class="file-upload">
+
+                <input
+                type="file"
+                id="mediaFile"
+                accept="image/*,video/*,.pdf,.doc,.docx">
+
+                <label
+                for="mediaFile"
+                class="file-label">
+                📷 Upload Photo, Video or Document
+                </label>
+
+                <p id="fileName"></p>
+
+            </div>
+
+            <button
+            class="post-btn"
+            onclick="createPost()">
+            🚀 Share Post
+            </button>
+
+        </div>
+
+        <!-- Posts -->
+
+        <div id="posts"></div>
+
+    </main>
+
+    <!-- Right Sidebar -->
+
+    <aside class="right-panel">
+
+        <h3>Suggested Users</h3>
+
+        <div class="suggestion">
+            <div class="small-avatar"></div>
+            <span>Alex Johnson</span>
+        </div>
+
+        <div class="suggestion">
+            <div class="small-avatar"></div>
+            <span>Emma Smith</span>
+        </div>
+
+        <div class="suggestion">
+            <div class="small-avatar"></div>
+            <span>John Carter</span>
+        </div>
+
+        <hr style="margin:15px 0">
+
+        <h3>Trending Topics</h3>
+
+        <p>#Technology</p>
+        <p>#Programming</p>
+        <p>#WebDevelopment</p>
+        <p>#AI</p>
+
+    </aside>
+
+</div>
+
+<script>
+
+const username =
+localStorage.getItem("username");
+
+if (!username) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("currentUser").innerText =
+username;
+
+function logout() {
+
+    localStorage.removeItem("username");
+
+    window.location.href =
+    "login.html";
+}
+
+// Show selected file name
+
+const mediaFile =
+document.getElementById("mediaFile");
+
+if (mediaFile) {
+
+    mediaFile.addEventListener(
+        "change",
+        function () {
+
+            document.getElementById(
+                "fileName"
+            ).innerText =
+            this.files.length
+            ? "📎 " + this.files[0].name
+            : "";
+
+        }
+    );
+}
+
+</script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+

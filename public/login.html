@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - SocialHub</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card">
+
+<div style="text-align:center;margin-bottom:20px;">
+    <h1 style="
+        background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        font-size:42px;
+        margin-bottom:10px;
+    ">
+        SocialHub
+    </h1>
+
+    <p style="color:#777;">
+        Welcome back! Sign in to continue.
+    </p>
+</div>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email">
+
+<input
+type="password"
+id="password"
+placeholder="Enter your password">
+
+<button onclick="login()">
+Login
+</button>
+
+<p>
+Don't have an account?
+<a href="register.html">Register</a>
+</p>
+
+</div>
+
+<script>
+
+async function login(){
+
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+
+if(!email || !password){
+    alert("Please fill all fields");
+    return;
+}
+
+const res = await fetch("/api/auth/login",{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+        email,
+        password
+    })
+});
+
+const data = await res.json();
+
+if(data.username){
+    localStorage.setItem("username",data.username);
+
+    alert("Login Successful");
+
+    window.location.href="index.html";
+}else{
+    alert(data.message || "Login Failed");
+}
+
+}
+
+</script>
+
+</body>
+</html>

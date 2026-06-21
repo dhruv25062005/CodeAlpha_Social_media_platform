@@ -1,0 +1,14 @@
+{
+  "name": "social-app",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "mongoose": "^8.16.1",
+    "multer": "^2.2.0"
+  }
+}
